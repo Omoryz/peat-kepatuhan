@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Metodologi dan Keterbatasan | Pemantau Kepatuhan Muka Air Gambut</title>
+    <meta name="description" content="Sumber data, metode, asumsi, keterbatasan, dan sitasi aplikasi Pemantau Kepatuhan Muka Air Gambut." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <p class="kicker">Lahan gambut Sabangau, Kalimantan Tengah</p>
+      <h1>Metodologi dan Keterbatasan</h1>
+      <nav class="nav" aria-label="Halaman">
+        <a href="index.html">Pemantau</a>
+        <a href="metodologi.html" aria-current="page">Metodologi</a>
+      </nav>
+    </header>
+
+    <main class="prose">
+      <section>
+        <h2>Bukan alat peringatan resmi</h2>
+        <p>
+          Aplikasi ini adalah proyek belajar untuk mata kuliah Sistem Informasi Kehutanan. Hasilnya tidak boleh dipakai
+          sebagai dasar keputusan operasional, penetapan status siaga, atau penegakan aturan. Untuk keperluan resmi,
+          gunakan sistem peringatan dini dan data dari instansi yang berwenang.
+        </p>
+      </section>
+
+      <section>
+        <h2>Tujuan dan pengguna</h2>
+        <p>
+          Aplikasi ini mengubah data sensor harian mentah menjadi informasi kepatuhan: seberapa sering muka air tanah
+          berada di bawah ambang kritis −0,4 m (PP No. 57 Tahun 2016), kapan periodenya, dan seberapa dalam. Pengguna
+          sasarannya adalah pengelola konsesi yang membutuhkan ringkasan laporan.
+        </p>
+      </section>
+
+      <section>
+        <h2>Sumber data</h2>
+        <p>
+          Data berupa 192 pengamatan harian lahan gambut Sabangau, Kalimantan Tengah, yang dibagikan dosen pengampu dalam
+          format CSV (suhu, muka air tanah, kelembapan tanah, curah hujan). Tidak ada data yang dikarang atau diubah.
+          Berkas disimpan di repositori (<code>data/sabangau.csv</code>) dan semua perhitungan berjalan di peramban.
+        </p>
+        <dl class="summary four" id="facts" aria-label="Angka kunci dari data"></dl>
+      </section>
+
+      <section>
+        <h2>Metode</h2>
+        <ol class="steps">
+          <li>
+            <strong>Imputasi.</strong> Hari tanpa data diisi dengan dua metode: interpolasi linier (garis lurus antara nilai
+            asli sebelum dan sesudah kekosongan) dan rata-rata bergerak terpusat (rata-rata nilai asli dalam jendela ±w hari).
+          </li>
+          <li>
+            <strong>Evaluasi imputasi.</strong> Sekitar 10% nilai yang diketahui disembunyikan secara acak (seed tetap 42),
+            diimputasi, lalu dibandingkan dengan nilai aslinya memakai RMSE dan MAPE. Pengujian diulang 200 kali dengan seed
+            berbeda untuk menilai kestabilan. MAPE tidak dihitung untuk curah hujan karena banyak hari bernilai nol.
+          </li>
+          <li>
+            <strong>Proyeksi 4 hari.</strong> Tujuh metode sederhana diuji mundur pada riwayat muka air: berpura-pura berada
+            di hari ke-t, meramal 4 hari, lalu membandingkan dengan kenyataan. Metode dengan RMSE terendah dipakai secara
+            bawaan, dan pengguna bisa menggantinya.
+          </li>
+          <li>
+            <strong>Klasifikasi risiko.</strong> Empat kelas ditentukan dari kedalaman muka air di bawah ambang −0,4 m
+            (batas 0,1 / 0,3 / 0,5 m). Bila kelembapan tanah rendah dan tidak ada hujan 7 hari, kelas naik satu tingkat.
+            Aturan lengkap dan tindakan per kelas ditampilkan di halaman utama.
+          </li>
+          <li>
+            <strong>Kepatuhan.</strong> Hari melanggar adalah hari dengan muka air lebih rendah dari ambang. Hari berurutan
+            digabung menjadi periode, lengkap dengan durasi dan kedalaman terdalam.
+          </li>
+        </ol>
+        <p id="results" class="note"></p>
+      </section>
+
+      <section>
+        <h2>Asumsi</h2>
+        <ul>
+          <li>Perubahan muka air tanah antarhari cukup mulus sehingga interpolasi linier masuk akal untuk kekosongan pendek.</li>
+          <li>Faktor pengering pada proyeksi dianggap tetap sama seperti hari terakhir.</li>
+          <li>Batas kelas (0,1 / 0,3 / 0,5 m) dan persentil ke-25 kelembapan tanah adalah pilihan penulis untuk tugas ini.</li>
+          <li>Nilai sensor dianggap benar; lonjakan sesaat tidak disaring.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Keterbatasan</h2>
+        <ul>
+          <li>Hanya satu lokasi dan 192 hari, sehingga kesimpulan tidak bisa digeneralisasi ke lokasi atau musim lain.</li>
+          <li>Evaluasi imputasi menyembunyikan nilai secara acak, sehingga kekosongannya umumnya tunggal. Kekosongan asli di data berupa tiga hari berturut-turut (hari 114–116), jadi error sebenarnya kemungkinan lebih besar.</li>
+          <li>Seluruh hari melanggar ambang, sehingga persentase kepatuhan tidak membedakan periode baik dan buruk. Karena itu aplikasi juga menampilkan kedalaman dan periode pada batas yang lebih dalam.</li>
+          <li>Proyeksi hanya 4 hari dan cenderung datar, karena metode terbaik pada uji mundur bertumpu pada nilai terbaru. Metode ini tidak menangkap datangnya hujan.</li>
+          <li>Aturan kelas risiko tidak divalidasi terhadap kejadian kebakaran nyata dan berbeda dari indeks PFVI pada peatfr.</li>
+          <li>Satuan kelembapan tanah dan curah hujan tidak tertulis di berkas data, sehingga ambang curah hujan bersifat relatif terhadap data ini.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Sumber dan pustaka</h2>
+        <ul class="refs">
+          <li>Mahdiyasa et al. (2025). Ecological Informatics, doi:10.1016/j.ecoinf.2025.103532. Rujukan alur imputasi, peramalan, dan indeks kerentanan.</li>
+          <li>Taufik et al. (2022). Agricultural and Forest Meteorology. Rujukan baseline keilmuan.</li>
+          <li>Paket R peatfr (Peat Fire Risk), repositori github.com/mellygsln/peatfr. Hanya dipelajari sebagai gambaran alur; algoritma dan antarmuka aplikasi ini ditulis sendiri, tanpa menyalin, fork, atau clone peatfr-web maupun pfrsim.</li>
+          <li>Syam'ani (2025). Pemrosesan Citra Penginderaan Jauh Berbasis Python dan Google Earth Engine, Vol. 1: Fundamentals. ULM Press.</li>
+          <li>Peraturan Pemerintah No. 57 Tahun 2016, sebagai dasar ambang muka air tanah kritis −0,4 m.</li>
+          <li>Data: 192 pengamatan harian lahan gambut Sabangau, Kalimantan Tengah, dari dosen pengampu.</li>
+          <li>Pustaka perangkat lunak: tidak ada pustaka pihak ketiga. Grafik SVG, parser CSV, dan seluruh perhitungan ditulis sendiri dengan JavaScript standar.</li>
+          <li>Alat bantu: pengerjaan kode dibantu asisten AI (Claude, Anthropic), sebagaimana diizinkan pada ketentuan ujian. Penulis bertanggung jawab atas isi dan penjelasan kode.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Keterkaitan dengan modul</h2>
+        <table class="plain">
+          <thead><tr><th scope="col">Konsep di aplikasi</th><th scope="col">Bagian modul Syam'ani (2025)</th></tr></thead>
+          <tbody>
+            <tr><td>Interpolasi data hilang</td><td>Bab III.H, interpolasi linier (± hal. 322)</td></tr>
+            <tr><td>Kecenderungan dan proyeksi deret waktu</td><td>Bab III.H (± hal. 315–329)</td></tr>
+            <tr><td>Uji akurasi RMSE dan MAPE</td><td>Bab III.D (± hal. 241–243)</td></tr>
+            <tr><td>Klasifikasi tingkat risiko berbasis interval kelas</td><td>Bab III.D, Tabel 3.2 (± hal. 244–245), dengan catatan interval perlu disesuaikan untuk lahan basah</td></tr>
+            <tr><td>Visualisasi data</td><td>Bab II.E–F dan III.J (± hal. 123–124, 363–368)</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Nomor halaman adalah perkiraan dari lembar soal dan perlu dicek ulang pada modul cetak.</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Proyek UAS Sistem Informasi Kehutanan, Politeknik Pertanian Negeri Samarinda. NIM H243600326. <a href="index.html">Kembali ke pemantau</a></p>
+    </footer>
+
+    <script type="module" src="js/metodologi.js"></script>
+  </body>
+</html>

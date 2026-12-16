@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pemantau Kepatuhan Muka Air Gambut</title>
+    <meta name="description" content="Pemantau kepatuhan muka air tanah lahan gambut Sabangau terhadap ambang −0,4 m. Proyek UAS Sistem Informasi Kehutanan." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <p class="kicker">Lahan gambut Sabangau, Kalimantan Tengah</p>
+      <h1>Pemantau Kepatuhan Muka Air</h1>
+      <p class="lede">Seberapa sering muka air tanah turun di bawah ambang −0,4 m, dan kapan?</p>
+      <nav class="nav" aria-label="Halaman">
+        <a href="index.html" aria-current="page">Pemantau</a>
+        <a href="metodologi.html">Metodologi</a>
+      </nav>
+    </header>
+
+    <main>
+      <section aria-labelledby="h-kep">
+        <h2 id="h-kep">Kepatuhan terhadap ambang −0,4 m</h2>
+        <dl id="kep-stats" class="summary four"></dl>
+        <h3>Kelas risiko tiap hari</h3>
+        <div id="strip" class="strip" role="img" aria-label="Pita 192 hari berwarna menurut kelas risiko"></div>
+        <ul id="strip-legend" class="legend"></ul>
+        <h3>Periode di bawah batas</h3>
+        <div class="impute-tools">
+          <label>Hitung periode saat muka air di bawah
+            <select id="kep-limit">
+              <option value="-0.4" selected>−0,4 m (ambang regulasi)</option>
+              <option value="-0.5">−0,5 m (batas kelas Sedang)</option>
+              <option value="-0.7">−0,7 m (batas kelas Tinggi)</option>
+              <option value="-0.9">−0,9 m (batas kelas Ekstrem)</option>
+            </select>
+          </label>
+        </div>
+        <div class="table-wrap small" tabindex="0" role="region" aria-label="Tabel periode pelanggaran, dapat digulir">
+          <table id="kep-table"></table>
+        </div>
+        <p class="note" id="kep-note"></p>
+        <h3>Ringkasan laporan</h3>
+        <pre id="report" class="report" tabindex="0"></pre>
+        <button type="button" id="copy-report" class="btn">Salin laporan</button>
+        <span id="copy-status" class="note" role="status"></span>
+      </section>
+
+      <section aria-labelledby="h-grafik">
+        <h2 id="h-grafik">Grafik harian</h2>
+        <div id="tabs" class="tabs" role="group" aria-label="Pilih variabel"></div>
+        <div class="impute-tools">
+          <label><input type="checkbox" id="show-imp" checked /> Tampilkan hasil imputasi</label>
+          <label>Jendela rata-rata bergerak
+            <select id="ma-window">
+              <option value="1">±1 hari</option>
+              <option value="2" selected>±2 hari</option>
+              <option value="3">±3 hari</option>
+              <option value="5">±5 hari</option>
+            </select>
+          </label>
+        </div>
+        <ul id="legend" class="legend"></ul>
+        <div id="chart" class="chart" aria-live="polite"></div>
+        <p id="chart-note" class="note"></p>
+        <dl id="summary" class="summary"></dl>
+      </section>
+
+      <section aria-labelledby="h-imp">
+        <h2 id="h-imp">Nilai hasil imputasi</h2>
+        <p class="note" id="imp-explain"></p>
+        <div class="table-wrap small" tabindex="0" role="region" aria-label="Tabel hasil imputasi, dapat digulir">
+          <table id="imp-table"></table>
+        </div>
+      </section>
+
+      <section aria-labelledby="h-eval">
+        <h2 id="h-eval">Evaluasi imputasi</h2>
+        <p class="note" id="eval-explain"></p>
+        <div class="impute-tools">
+          <span>Seed acak: <strong id="seed-val"></strong></span>
+          <button type="button" id="reseed" class="btn">Acak ulang</button>
+        </div>
+        <div class="table-wrap small" tabindex="0" role="region" aria-label="Tabel error imputasi, dapat digulir">
+          <table id="eval-table"></table>
+        </div>
+        <p class="note" id="eval-verdict"></p>
+        <h3>Rata-rata 200 ulangan</h3>
+        <div class="table-wrap small" tabindex="0" role="region" aria-label="Tabel rata-rata RMSE 200 ulangan, dapat digulir">
+          <table id="eval-many"></table>
+        </div>
+        <p class="note" id="eval-many-note"></p>
+      </section>
+
+      <section aria-labelledby="h-risk">
+        <h2 id="h-risk">Proyeksi 4 hari dan kelas risiko</h2>
+        <div id="status" class="status" aria-live="polite"></div>
+
+        <h3>Proyeksi muka air tanah</h3>
+        <div class="impute-tools">
+          <label>Metode proyeksi <select id="fc-method"></select></label>
+        </div>
+        <div id="fc-chart" class="chart"></div>
+        <p class="note" id="fc-note"></p>
+        <div class="table-wrap small" tabindex="0" role="region" aria-label="Tabel proyeksi 4 hari">
+          <table id="fc-table"></table>
+        </div>
+
+        <h3>Mengapa metode ini?</h3>
+        <p class="note" id="fc-why"></p>
+        <div class="table-wrap small" tabindex="0" role="region" aria-label="Tabel uji mundur metode proyeksi, dapat digulir">
+          <table id="bt-table"></table>
+        </div>
+
+        <h3>Aturan klasifikasi risiko</h3>
+        <div class="table-wrap small" tabindex="0" role="region" aria-label="Tabel aturan kelas risiko, dapat digulir">
+          <table id="rules"></table>
+        </div>
+        <p class="note" id="rules-note"></p>
+      </section>
+
+      <section aria-labelledby="h-tabel">
+        <h2 id="h-tabel">Data mentah</h2>
+        <div class="table-tools">
+          <label><input type="checkbox" id="only-gaps" /> Hanya baris yang ada data kosong</label>
+          <span id="table-count" class="note"></span>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel data harian, dapat digulir">
+          <table id="table"></table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Proyek UAS Sistem Informasi Kehutanan, Politeknik Pertanian Negeri Samarinda. Bukan alat peringatan resmi. <a href="metodologi.html">Metodologi dan keterbatasan</a></p>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
