@@ -1,10 +1,10 @@
 # Pemantau Kepatuhan Muka Air Gambut
 
 Proyek UAS **Sistem Informasi Kehutanan**, Program Studi Teknologi Rekayasa Perangkat Lunak, Politeknik Pertanian Negeri Samarinda.
-NIM **H243600326** (digit terakhir 6, konsep **Pemantau Kepatuhan Muka Air**).
+Nama: Muhammad Fauji NIM: H243600326 (digit terakhir 6, konsep **Pemantau Kepatuhan Muka Air**).
 
-- **URL aplikasi (Vercel):** ISI_SETELAH_DEPLOY
-- **Repositori:** ISI_SETELAH_DEPLOY
+- **URL aplikasi (Vercel):** https://peat-kepatuhan.vercel.app
+- **Repositori:** https://github.com/Omoryz/peat-kepatuhan
 
 Aplikasi web statis yang mengubah data sensor harian lahan gambut Sabangau menjadi informasi kepatuhan: seberapa sering muka air tanah di bawah ambang kritis −0,4 m (PP No. 57 Tahun 2016), kapan periodenya, seberapa dalam, dan apa tindakan yang disarankan. **Bukan alat peringatan resmi.**
 
